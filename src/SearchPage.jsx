@@ -22,6 +22,13 @@ const types = [
   { label: 'Florists', tag: '["shop"="florist"]' },
 ]
 
+const websiteOptions= [
+  { value: 'any', label: 'Any' },
+  { value: 'no-site', label: 'No proper website' },
+  { value: 'none', label: 'No website' },
+  { value: 'social', label: 'Social media only' },
+]
+
 function SearchPage() {
   const [businesses, setBusinesses] = useState([])
   const [loading, setLoading] = useState(true)
@@ -29,6 +36,7 @@ function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const areaName = searchParams.get('area') || 'Wallington'
   const typeLabel = searchParams.get('type') || 'Cafes'
+  const websiteFilter = searchParams.get('website') || 'any'
 
   useEffect(() => {
     const selectedArea = areas.find(item => item.name === areaName)
@@ -60,15 +68,25 @@ function SearchPage() {
   }, [areaName, typeLabel])
 
   function handleAreaChange(newArea) {
-    setSearchParams({ area: newArea, type: typeLable })
+    setSearchParams({ area: newArea, type: typeLabel, website: websiteFilter })
     setLoading(true)
     setError('')
   }
 
+  const shownBusinesses = businesses.filter(business => {
+    if (websiteFilter === 'any') return true
+    if (websiteFilter === 'no-site') return business.websiteStatus !== 'website'
+    return business.websiteStatus === websiteFilter
+  })
+
   function handleTypeChange(newType) {
-    setSearchParams({ area: areaName, type: newType })
+    setSearchParams({ area: areaName, type: newType, website: websiteFilter })
     setLoading(true)
     setError('')
+  }
+
+  function handleWebsiteChange(newFilter) {
+    setSearchParams({ area: areaName, type: typeLabel, website: newFilter })
   }
 
   return (
@@ -90,15 +108,25 @@ function SearchPage() {
           ))}
         </select>
       </label>
+
+      <label>
+        Website
+        <select value={websiteFilter} onChange={event => handleWebsiteChange(event.target.value)}>
+          {websiteOptions.map(option => (
+            <option key={option.value} value={option.value}>{option.label}</option>
+          ))}
+        </select>
+      </label>
+
       {loading && <p>Loading businesses...</p>}
       {error && <p>{error}</p>}
       {!loading && !error && (
         <>
-          <p>{businesses.length} results</p>
+          <p>{shownBusinesses.length} results</p>
           <ul>
-            {businesses.map(business => (
+            {shownBusinesses.map(business => (
               <li key={business.id}>
-                <Link to={'/Business/' + business.osmType + '/' + business.id}>
+                <Link to={'/business/' + business.osmType + '/' + business.id}>
                   <strong>{business.name}</strong>
                 </Link> {business.street}
               </li>

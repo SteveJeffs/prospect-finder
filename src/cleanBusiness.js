@@ -1,5 +1,12 @@
+function getWebsiteStatus(website) {
+    if (website === '') return 'none'
+    if (website.includes('facebook.com') || website.includes('instagram.com')) return 'social'
+    return 'website'
+}
+
 function cleanBusiness(element) {
     const tags = element.tags || {}
+    const website = tags.website || tags['contact:website'] || ''
 
     return {
         id: element.id,
@@ -9,7 +16,8 @@ function cleanBusiness(element) {
         street: tags['addr:street'] || '',
         postcode: tags['addr:postcode'] || '',
         phone: tags.phone || tags['contact:phone'] || '',
-        website: tags.website || tags['contact:website'] || '',
+        website: website,
+        websiteStatus: getWebsiteStatus(website),
         hours: tags.opening_hours || '',
     }
 }
