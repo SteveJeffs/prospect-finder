@@ -22,7 +22,7 @@ const types = [
   { label: 'Florists', tag: '["shop"="florist"]' },
 ]
 
-const websiteOptions= [
+const websiteOptions = [
   { value: 'any', label: 'Any' },
   { value: 'no-site', label: 'No proper website' },
   { value: 'none', label: 'No website' },
@@ -92,31 +92,33 @@ function SearchPage() {
   return (
     <main>
       <h1>Prospect Finder</h1>
-      <label>
-        Area
-        <select value={areaName} onChange={event => handleAreaChange(event.target.value)}>
-          {areas.map(area => (
-            <option key={area.name} value={area.name}>{area.name}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        Type
-        <select value={typeLabel} onChange={event => handleTypeChange(event.target.value)}>
-          {types.map(type => (
-            <option key={type.label} value={type.label}>{type.label}</option>
-          ))}
-        </select>
-      </label>
+      <div className="filters">
+        <label>
+          Area
+          <select value={areaName} onChange={event => handleAreaChange(event.target.value)}>
+            {areas.map(area => (
+              <option key={area.name} value={area.name}>{area.name}</option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Type
+          <select value={typeLabel} onChange={event => handleTypeChange(event.target.value)}>
+            {types.map(type => (
+              <option key={type.label} value={type.label}>{type.label}</option>
+            ))}
+          </select>
+        </label>
 
-      <label>
-        Website
-        <select value={websiteFilter} onChange={event => handleWebsiteChange(event.target.value)}>
-          {websiteOptions.map(option => (
-            <option key={option.value} value={option.value}>{option.label}</option>
-          ))}
-        </select>
-      </label>
+        <label>
+          Website
+          <select value={websiteFilter} onChange={event => handleWebsiteChange(event.target.value)}>
+            {websiteOptions.map(option => (
+              <option key={option.value} value={option.value}>{option.label}</option>
+            ))}
+          </select>
+        </label>
+      </div>
 
       {loading && <p>Loading businesses...</p>}
       {error && <p>{error}</p>}

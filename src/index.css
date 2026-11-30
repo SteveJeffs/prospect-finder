@@ -1,0 +1,79 @@
+:root {
+    --bg: #fafaf9;
+    --surface: #ffffff;
+    --text: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+    --purple: #7c3aed;
+    --purple-hover: #8b5cf6;
+    --purple-soft: #f3eeff;
+    --radius: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 16px;
+}
+
+h1 {
+    font-family: Sora, sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.filters.label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-family: 'JetBrains Mono', mono-space;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+    color: var(--muted);
+}
+
+filters.select {
+    width: 100%;
+    padding: 10px 12px;
+    font-family: Inter, sans-serif;
+    font-size: 16px;
+    text-transform: none;
+    letter-spacing: normal;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.select:focus {
+    border-color: var(--purple);
+    outline: 3px solid var(--purple-soft);
+}
+
+@media (max-width: 600px) {
+    .filters {
+        grid-template-columns: 1fr;
+    }
+}
