@@ -1,3 +1,7 @@
+function tidy(text) {
+    return (text || '').trim().replace(/,$/,'').trim()
+}
+
 function getWebsiteStatus(website) {
     if (website === '') return 'none'
     if (website.includes('facebook.com') || website.includes('instagram.com')) return 'social'
@@ -13,8 +17,8 @@ function cleanBusiness(element) {
         osmType: element.type,
         name: tags.name || 'Unnamed business',
         type: tags.amenity || tags.shop || tags.leisure || 'Unknown',
-        street: tags['addr:street'] || '',
-        postcode: tags['addr:postcode'] || '',
+        street: tidy(tags['addr:street']),
+        postcode: tidy(tags['addr:postcode']),
         phone: tags.phone || tags['contact:phone'] || '',
         website: website,
         websiteStatus: getWebsiteStatus(website),

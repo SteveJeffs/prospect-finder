@@ -45,13 +45,12 @@ function BusinessPage() {
     return (
         <main>
             <button onClick={() => navigate(-1)}>Back to results</button>
-            <h1>Business page</h1>
+            <h1>{business ? business.name : 'Business'}</h1>
 
             {loading && <p>Loading business...</p>}
             {error && <p>{error}</p>}
             {!loading && !error && (
                 <>
-                <h2>{business.name}</h2>
                 <p>Type: {business.type}</p>
                 <p>Street: {business.street || 'Not listed'}</p>
                 <p>Postcode: {business.postcode || 'Not listed'}</p>

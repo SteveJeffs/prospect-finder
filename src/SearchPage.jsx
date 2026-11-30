@@ -39,8 +39,8 @@ function SearchPage() {
   const websiteFilter = searchParams.get('website') || 'any'
 
   useEffect(() => {
-    const selectedArea = areas.find(item => item.name === areaName)
-    const selectedType = types.find(item => item.label === typeLabel)
+    const selectedArea = areas.find(item => item.name === areaName) || areas[0]
+    const selectedType = types.find(item => item.label === typeLabel) || types[0]
     const controller = new AbortController()
     async function getBusinesses() {
       const query = '[out:json];nwr' + selectedType.tag + '(around:1000,' + selectedArea.lat + ',' + selectedArea.lon + ');out center;'
@@ -129,6 +129,8 @@ function SearchPage() {
                 <Link to={'/business/' + business.osmType + '/' + business.id}>
                   <strong>{business.name}</strong>
                 </Link> {business.street}
+                {business.websiteStatus === 'none' && <span className="badge">No website</span>}
+                {business.websiteStatus === 'social' && <span className="badge">Social only</span>}
               </li>
             ))}
           </ul>
